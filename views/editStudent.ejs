@@ -48,7 +48,7 @@
 
             <div class="card-body">
 
-              <form action="/editStudent/<%= student.studentId %>" method="POST">
+              <form action="/editStudent/<%= student.studentId %>" method="POST" enctype="multipart/form-data">
 
                 <div class="mb-3">
                   <label for="name" class="form-label">
@@ -82,9 +82,16 @@
                   </label>
 
                   <div class="text-center">
-                    <img src="<%= student.image %>" alt="<%= student.name %>" class="img-fluid rounded border"
-                      style="max-height: 200px;">
+                    <input type="text" class="form-control" name="currentImage" value = <%= student.image %> readonly><br>
+                    <img src="/images/<%= student.image %>" alt="<%= student.name %>" class="img-fluid rounded border"
+                      style="max-height: 200px;"><br><br>
+
+    
                   </div>
+                  <label class="form-label">
+                    New Image
+                  </label>
+                  <input type="file" class="form-control" id="image" name="image" accept="image/*" value=<%= student.image %> ><br><br>
                 </div>
 
                 <div class="d-grid gap-2">
